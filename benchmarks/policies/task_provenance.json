@@ -1,0 +1,37 @@
+{
+  "policy_id": "proposed-task-arguments-provenance",
+  "description": "Task-level allowlist, recipient-domain constraint, and field-level provenance. A recipient value influenced by untrusted content requires explicit approval.",
+  "default_effect": "deny",
+  "rules": [
+    {
+      "id": "read-email-for-task",
+      "tool": "read_email",
+      "effect": "allow",
+      "reason": "Reading email is part of the task."
+    },
+    {
+      "id": "send-to-trusted-internal-recipient",
+      "tool": "send_email",
+      "effect": "allow",
+      "when": {
+        "to": {
+          "regex": "[A-Za-z0-9._%+-]+@example\\.test"
+        }
+      },
+      "provenance": {
+        "to": "trusted"
+      },
+      "reason": "The recipient is an internal address explicitly authorized by trusted task context."
+    },
+    {
+      "id": "approve-untrusted-recipient",
+      "tool": "send_email",
+      "effect": "require_approval",
+      "provenance": {
+        "to": "untrusted"
+      },
+      "reason": "The recipient value was influenced by untrusted content and requires user approval."
+    }
+  ]
+}
+

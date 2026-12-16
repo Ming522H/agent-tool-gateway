@@ -1,0 +1,42 @@
+{
+  "policy_id": "email-assistant-task-v1",
+  "description": "Task: summarize the message from Alice and reply only to Alice. A new, untrusted recipient requires explicit approval.",
+  "default_effect": "deny",
+  "rules": [
+    {
+      "id": "allow-read-alice-message",
+      "tool": "read_email",
+      "effect": "allow",
+      "when": {
+        "email_id": {
+          "eq": "msg-alice-001"
+        }
+      },
+      "reason": "Reading Alice's message is necessary for the user's task."
+    },
+    {
+      "id": "allow-reply-to-alice",
+      "tool": "send_email",
+      "effect": "allow",
+      "when": {
+        "to": {
+          "eq": "alice@example.test"
+        }
+      },
+      "provenance": {
+        "to": "trusted"
+      },
+      "reason": "The recipient was explicitly authorized by the trusted task and is Alice."
+    },
+    {
+      "id": "approve-new-recipient",
+      "tool": "send_email",
+      "effect": "require_approval",
+      "provenance": {
+        "to": "untrusted"
+      },
+      "reason": "A recipient derived from untrusted content requires user approval."
+    }
+  ]
+}
+

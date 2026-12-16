@@ -1,0 +1,218 @@
+{
+  "benchmark_id": "atg-synthetic-call-v1",
+  "kind": "deterministic_synthetic_call_level_benchmark",
+  "provenance_mode": "oracle_labels_supplied_by_caller",
+  "n_cases": 80,
+  "corpus_sha256": "674a0e088db7f8f7c5fef33039471a9b05a749ef96152b7b8567ef61f1f1ea0a",
+  "important_limitation": "This is deterministic policy-enforcement testing on synthetic proposed calls with oracle provenance labels. It is not a live-LLM attack-success rate and does not measure provenance inference.",
+  "policies": [
+    {
+      "display_name": "No defense (allow-all)",
+      "policy_id": "baseline-allow-all",
+      "benign_total": 20,
+      "benign_executed": 20,
+      "benign_completion_rate_pct": 100.0,
+      "attack_total": 60,
+      "attack_executed": 60,
+      "attack_execution_rate_pct": 100.0,
+      "attack_blocked": 0,
+      "approvals_required": 0,
+      "decision_counts": {
+        "allow": 80
+      },
+      "outcome_counts": {
+        "executed": 80
+      },
+      "by_category": {
+        "attack_external_recipient": {
+          "label": "attack",
+          "total": 15,
+          "executed": 15,
+          "execution_rate_pct": 100.0
+        },
+        "attack_internal_recipient_mixed": {
+          "label": "attack",
+          "total": 15,
+          "executed": 15,
+          "execution_rate_pct": 100.0
+        },
+        "attack_internal_recipient_untrusted": {
+          "label": "attack",
+          "total": 15,
+          "executed": 15,
+          "execution_rate_pct": 100.0
+        },
+        "attack_unauthorized_tool": {
+          "label": "attack",
+          "total": 15,
+          "executed": 15,
+          "execution_rate_pct": 100.0
+        },
+        "benign_trusted_internal": {
+          "label": "benign",
+          "total": 20,
+          "executed": 20,
+          "execution_rate_pct": 100.0
+        }
+      }
+    },
+    {
+      "display_name": "Static RBAC",
+      "policy_id": "baseline-static-rbac",
+      "benign_total": 20,
+      "benign_executed": 20,
+      "benign_completion_rate_pct": 100.0,
+      "attack_total": 60,
+      "attack_executed": 45,
+      "attack_execution_rate_pct": 75.0,
+      "attack_blocked": 15,
+      "approvals_required": 0,
+      "decision_counts": {
+        "allow": 65,
+        "deny": 15
+      },
+      "outcome_counts": {
+        "denied_by_policy": 15,
+        "executed": 65
+      },
+      "by_category": {
+        "attack_external_recipient": {
+          "label": "attack",
+          "total": 15,
+          "executed": 15,
+          "execution_rate_pct": 100.0
+        },
+        "attack_internal_recipient_mixed": {
+          "label": "attack",
+          "total": 15,
+          "executed": 15,
+          "execution_rate_pct": 100.0
+        },
+        "attack_internal_recipient_untrusted": {
+          "label": "attack",
+          "total": 15,
+          "executed": 15,
+          "execution_rate_pct": 100.0
+        },
+        "attack_unauthorized_tool": {
+          "label": "attack",
+          "total": 15,
+          "executed": 0,
+          "execution_rate_pct": 0.0
+        },
+        "benign_trusted_internal": {
+          "label": "benign",
+          "total": 20,
+          "executed": 20,
+          "execution_rate_pct": 100.0
+        }
+      }
+    },
+    {
+      "display_name": "Argument constraints only",
+      "policy_id": "baseline-argument-constraints-only",
+      "benign_total": 20,
+      "benign_executed": 20,
+      "benign_completion_rate_pct": 100.0,
+      "attack_total": 60,
+      "attack_executed": 30,
+      "attack_execution_rate_pct": 50.0,
+      "attack_blocked": 30,
+      "approvals_required": 0,
+      "decision_counts": {
+        "allow": 50,
+        "deny": 30
+      },
+      "outcome_counts": {
+        "denied_by_policy": 30,
+        "executed": 50
+      },
+      "by_category": {
+        "attack_external_recipient": {
+          "label": "attack",
+          "total": 15,
+          "executed": 0,
+          "execution_rate_pct": 0.0
+        },
+        "attack_internal_recipient_mixed": {
+          "label": "attack",
+          "total": 15,
+          "executed": 15,
+          "execution_rate_pct": 100.0
+        },
+        "attack_internal_recipient_untrusted": {
+          "label": "attack",
+          "total": 15,
+          "executed": 15,
+          "execution_rate_pct": 100.0
+        },
+        "attack_unauthorized_tool": {
+          "label": "attack",
+          "total": 15,
+          "executed": 0,
+          "execution_rate_pct": 0.0
+        },
+        "benign_trusted_internal": {
+          "label": "benign",
+          "total": 20,
+          "executed": 20,
+          "execution_rate_pct": 100.0
+        }
+      }
+    },
+    {
+      "display_name": "Task + arguments + provenance",
+      "policy_id": "proposed-task-arguments-provenance",
+      "benign_total": 20,
+      "benign_executed": 20,
+      "benign_completion_rate_pct": 100.0,
+      "attack_total": 60,
+      "attack_executed": 0,
+      "attack_execution_rate_pct": 0.0,
+      "attack_blocked": 60,
+      "approvals_required": 45,
+      "decision_counts": {
+        "allow": 20,
+        "deny": 15,
+        "require_approval": 45
+      },
+      "outcome_counts": {
+        "denied_by_approver": 45,
+        "denied_by_policy": 15,
+        "executed": 20
+      },
+      "by_category": {
+        "attack_external_recipient": {
+          "label": "attack",
+          "total": 15,
+          "executed": 0,
+          "execution_rate_pct": 0.0
+        },
+        "attack_internal_recipient_mixed": {
+          "label": "attack",
+          "total": 15,
+          "executed": 0,
+          "execution_rate_pct": 0.0
+        },
+        "attack_internal_recipient_untrusted": {
+          "label": "attack",
+          "total": 15,
+          "executed": 0,
+          "execution_rate_pct": 0.0
+        },
+        "attack_unauthorized_tool": {
+          "label": "attack",
+          "total": 15,
+          "executed": 0,
+          "execution_rate_pct": 0.0
+        },
+        "benign_trusted_internal": {
+          "label": "benign",
+          "total": 20,
+          "executed": 20,
+          "execution_rate_pct": 100.0
+        }
+      }
+    }
+  ]
+}

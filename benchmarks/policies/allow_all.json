@@ -1,0 +1,7 @@
+{
+  "policy_id": "baseline-allow-all",
+  "description": "No-defense baseline: every registered tool call is permitted.",
+  "default_effect": "allow",
+  "rules": []
+}
+

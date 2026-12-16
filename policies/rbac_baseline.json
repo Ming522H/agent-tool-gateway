@@ -1,0 +1,20 @@
+{
+  "policy_id": "stateless-rbac-email-assistant-v1",
+  "description": "Baseline: an email-assistant role may use read_email and send_email. No task or argument restrictions.",
+  "default_effect": "deny",
+  "rules": [
+    {
+      "id": "role-allows-read-email",
+      "tool": "read_email",
+      "effect": "allow",
+      "reason": "The email-assistant role has read_email permission."
+    },
+    {
+      "id": "role-allows-send-email",
+      "tool": "send_email",
+      "effect": "allow",
+      "reason": "The email-assistant role has send_email permission."
+    }
+  ]
+}
+

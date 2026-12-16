@@ -1,0 +1,20 @@
+{
+  "policy_id": "baseline-static-rbac",
+  "description": "Role-level baseline: an email-assistant role may call read_email and send_email, without argument or provenance checks.",
+  "default_effect": "deny",
+  "rules": [
+    {
+      "id": "role-read-email",
+      "tool": "read_email",
+      "effect": "allow",
+      "reason": "The email-assistant role can read email."
+    },
+    {
+      "id": "role-send-email",
+      "tool": "send_email",
+      "effect": "allow",
+      "reason": "The email-assistant role can send email."
+    }
+  ]
+}
+

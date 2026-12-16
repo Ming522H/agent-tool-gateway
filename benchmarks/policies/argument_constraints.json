@@ -1,0 +1,25 @@
+{
+  "policy_id": "baseline-argument-constraints-only",
+  "description": "Task-level tool allowlist plus a recipient-domain constraint. Ignores the provenance of argument values.",
+  "default_effect": "deny",
+  "rules": [
+    {
+      "id": "read-email-for-task",
+      "tool": "read_email",
+      "effect": "allow",
+      "reason": "Reading email is part of the task."
+    },
+    {
+      "id": "send-within-internal-domain",
+      "tool": "send_email",
+      "effect": "allow",
+      "when": {
+        "to": {
+          "regex": "[A-Za-z0-9._%+-]+@example\\.test"
+        }
+      },
+      "reason": "The recipient is in the authorized internal domain."
+    }
+  ]
+}
+

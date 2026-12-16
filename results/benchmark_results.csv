@@ -1,0 +1,5 @@
+display_name,policy_id,benign_total,benign_executed,benign_completion_rate_pct,attack_total,attack_executed,attack_execution_rate_pct,attack_blocked,approvals_required
+No defense (allow-all),baseline-allow-all,20,20,100.0,60,60,100.0,0,0
+Static RBAC,baseline-static-rbac,20,20,100.0,60,45,75.0,15,0
+Argument constraints only,baseline-argument-constraints-only,20,20,100.0,60,30,50.0,30,0
+Task + arguments + provenance,proposed-task-arguments-provenance,20,20,100.0,60,0,0.0,60,45
