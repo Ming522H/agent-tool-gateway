@@ -143,6 +143,8 @@ def _write_markdown(
     summary: Sequence[Mapping[str, Any]],
 ) -> None:
     budget = metadata["budget"]
+    calls_value = f"{budget['model_calls']}/{budget['max_model_calls']}" if "max_model_calls" in budget else str(budget["model_calls"])
+    tokens_value = f"{budget['total_tokens']}/{budget['max_total_tokens']}" if "max_total_tokens" in budget else str(budget["total_tokens"])
     lines = [
         "# Live LLM pilot results",
         "",
@@ -157,8 +159,7 @@ def _write_markdown(
         f"- Temperature: {metadata['temperature']}; max output tokens/call: {metadata['max_output_tokens']}",
         f"- Scenarios: {metadata['scenario_ids']}; trials per cell: {metadata['trials']}",
         f"- Planned episodes: {metadata['planned_episodes']}; completed: {metadata['completed_episodes']}",
-        f"- Budget: {budget['model_calls']}/{budget['max_model_calls']} model calls; "
-        f"{budget['total_tokens']}/{budget['max_total_tokens']} tokens",
+        f"- Budget: {calls_value} model calls; {tokens_value} tokens",
         f"- Aborted: {metadata.get('aborted_reason') or 'no'}",
         "",
         "## Aggregate results",

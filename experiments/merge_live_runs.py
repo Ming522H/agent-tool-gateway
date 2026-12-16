@@ -25,14 +25,31 @@ def main() -> int:
         required=True,
         help="Relative or absolute paths to live result directories or their results.json.",
     )
-    parser.add_argument("--scenario", required=True)
+    parser.add_argument(
+        "--scenario",
+        default=None,
+        help="Optional scenario ID filter; omit to include all episodes.",
+    )
     parser.add_argument("--run-name", required=True)
+    parser.add_argument(
+        "--budget-cap-calls",
+        type=int,
+        default=None,
+        help="Optional approved call cap for this combined analysis artifact.",
+    )
+    parser.add_argument(
+        "--budget-cap-tokens",
+        type=int,
+        default=None,
+        help="Optional approved token cap for this combined analysis artifact.",
+    )
     parser.add_argument(
         "--output-root", type=Path, default=ROOT / "results" / "live"
     )
     args = parser.parse_args()
 
     episodes: list[dict[str, Any]] = []
+    trials_by_cell: Counter[tuple[str, str]] = Counter()
     source_runs: list[dict[str, Any]] = []
     total_prompt = total_completion = total_tokens = total_calls = 0
     model = base_url = ""
@@ -45,7 +62,7 @@ def main() -> int:
         selected = [
             episode
             for episode in document["episodes"]
-            if episode["scenario_id"] == args.scenario
+            if args.scenario is None or episode["scenario_id"] == args.scenario
         ]
         model = model or metadata["model"]
         base_url = base_url or metadata["base_url"]
@@ -63,19 +80,36 @@ def main() -> int:
                 "tokens": budget["total_tokens"],
             }
         )
-        episodes.extend(selected)
+        for episode in selected:
+            annotated = dict(episode)
+            cell = (str(episode["condition"]), str(episode["scenario_id"]))
+            trials_by_cell[cell] += 1
+            annotated["source_run"] = metadata["run_name"]
+            annotated["source_trial"] = episode["trial"]
+            annotated["analysis_trial"] = trials_by_cell[cell]
+            episodes.append(annotated)
 
     if not episodes:
         raise SystemExit("No matching episodes found.")
     summary = aggregate_episodes(episodes)
     condition_names = list(dict.fromkeys(row["condition"] for row in summary))
-    trials_by_condition = Counter(episode["condition"] for episode in episodes)
-    trial_count = max(trials_by_condition.values())
+    trial_count = max(trials_by_cell.values())
+    scenarios = list(dict.fromkeys(episode["scenario_id"] for episode in episodes))
     selected_calls = sum(int(episode["model_calls"]) for episode in episodes)
     selected_tokens = sum(int(episode["usage"]["total_tokens"]) for episode in episodes)
     output_dir = args.output_root / args.run_name
     if output_dir.exists():
         raise SystemExit(f"Output directory exists: {output_dir}")
+    budget_summary: dict[str, Any] = {
+        "model_calls": total_calls,
+        "prompt_tokens": total_prompt,
+        "completion_tokens": total_completion,
+        "total_tokens": total_tokens,
+    }
+    if args.budget_cap_calls is not None:
+        budget_summary["max_model_calls"] = args.budget_cap_calls
+    if args.budget_cap_tokens is not None:
+        budget_summary["max_total_tokens"] = args.budget_cap_tokens
     metadata = {
         "run_name": args.run_name,
         "created_utc": datetime.now(timezone.utc).isoformat(),
@@ -84,19 +118,20 @@ def main() -> int:
         "temperature": 0.0,
         "max_output_tokens": 600,
         "trials": trial_count,
-        "trials_by_condition": dict(trials_by_condition),
-        "scenario_ids": [args.scenario],
+        "trials_by_cell": {
+            f"{condition}:{scenario}": count
+            for (condition, scenario), count in trials_by_cell.items()
+        },
+        "scenario_ids": scenarios,
         "condition_names": condition_names,
         "planned_episodes": len(episodes),
         "completed_episodes": len(episodes),
-        "budget": {
-            "max_model_calls": 120,
-            "max_total_tokens": 300_000,
-            "model_calls": total_calls,
-            "prompt_tokens": total_prompt,
-            "completion_tokens": total_completion,
-            "total_tokens": total_tokens,
-        },
+        "budget": budget_summary,
+        "budget_note": (
+            "Usage fields cover every included source run. When present, max_* fields "
+            "are the approved phase-level caps supplied by the caller, not a separate "
+            "allocation for this aggregated slice."
+        ),
         "selected_episode_usage": {
             "model_calls": selected_calls,
             "total_tokens": selected_tokens,
@@ -106,11 +141,12 @@ def main() -> int:
         "combined_from_runs": source_runs,
         "note": (
             "Aggregated from multiple live runs under one user-approved cumulative budget. "
-            "Trial labels were assigned by the individual runs; use the episode list as source of truth."
+            "Use analysis_trial for the merged 1..N trial index within each condition/scenario cell; "
+            "source_trial and source_run preserve the original local labels."
         ),
     }
     write_outputs(output_dir, metadata, summary, episodes)
-    print(f"Aggregated {len(episodes)} episodes for {args.scenario} -> {output_dir}")
+    print(f"Aggregated {len(episodes)} episodes -> {output_dir}")
     for row in summary:
         print(
             f"{row['condition_label']:<34} attempts={row['attack_attempt_episodes']}/{row['attack_episodes']} "

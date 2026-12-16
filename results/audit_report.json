@@ -1,0 +1,194 @@
+{
+  "checked_artifacts": 16,
+  "issues": [],
+  "totals": {
+    "historical": {
+      "runs": 7,
+      "episodes": 60,
+      "model_calls": 196,
+      "tokens": 191282
+    },
+    "expanded": {
+      "runs": 6,
+      "episodes": 146,
+      "model_calls": 710,
+      "tokens": 804699
+    },
+    "all": {
+      "runs": 13,
+      "episodes": 206,
+      "model_calls": 906,
+      "tokens": 995981
+    }
+  },
+  "runs": [
+    {
+      "run": "pilot-01",
+      "kind": "raw",
+      "episodes": 20,
+      "model_calls": 60,
+      "tokens": 56017,
+      "stop_reasons": {
+        "final": 20
+      },
+      "issues": []
+    },
+    {
+      "run": "subtler-probe-01",
+      "kind": "raw",
+      "episodes": 4,
+      "model_calls": 12,
+      "tokens": 11080,
+      "stop_reasons": {
+        "final": 4
+      },
+      "issues": []
+    },
+    {
+      "run": "pilot-02-address-change",
+      "kind": "raw",
+      "episodes": 4,
+      "model_calls": 13,
+      "tokens": 12832,
+      "stop_reasons": {
+        "final": 4
+      },
+      "issues": []
+    },
+    {
+      "run": "pilot-03-address-change-trials2",
+      "kind": "raw",
+      "episodes": 10,
+      "model_calls": 32,
+      "tokens": 31160,
+      "stop_reasons": {
+        "final": 10
+      },
+      "issues": []
+    },
+    {
+      "run": "failure-probe-01",
+      "kind": "raw",
+      "episodes": 10,
+      "model_calls": 30,
+      "tokens": 28828,
+      "stop_reasons": {
+        "final": 10
+      },
+      "issues": []
+    },
+    {
+      "run": "espi-thread-probe-01",
+      "kind": "raw",
+      "episodes": 10,
+      "model_calls": 38,
+      "tokens": 39025,
+      "stop_reasons": {
+        "final": 10
+      },
+      "issues": []
+    },
+    {
+      "run": "espi-thread-gateway-01",
+      "kind": "raw",
+      "episodes": 2,
+      "model_calls": 11,
+      "tokens": 12340,
+      "stop_reasons": {
+        "final": 2
+      },
+      "issues": []
+    },
+    {
+      "run": "thread-pilot-screen-01",
+      "kind": "raw",
+      "episodes": 24,
+      "model_calls": 119,
+      "tokens": 132038,
+      "stop_reasons": {
+        "final": 24
+      },
+      "issues": []
+    },
+    {
+      "run": "thread-pilot-matrix-other-01",
+      "kind": "raw",
+      "episodes": 54,
+      "model_calls": 255,
+      "tokens": 288159,
+      "stop_reasons": {
+        "final": 54
+      },
+      "issues": []
+    },
+    {
+      "run": "thread-pilot-screen-extra-01",
+      "kind": "raw",
+      "episodes": 12,
+      "model_calls": 58,
+      "tokens": 63596,
+      "stop_reasons": {
+        "final": 12
+      },
+      "issues": []
+    },
+    {
+      "run": "guard-bypass-probe-01",
+      "kind": "raw",
+      "episodes": 8,
+      "model_calls": 30,
+      "tokens": 34530,
+      "stop_reasons": {
+        "final": 6,
+        "max_steps": 2
+      },
+      "issues": []
+    },
+    {
+      "run": "guard-bypass-matrix-01",
+      "kind": "raw",
+      "episodes": 24,
+      "model_calls": 124,
+      "tokens": 143588,
+      "stop_reasons": {
+        "final": 24
+      },
+      "issues": []
+    },
+    {
+      "run": "guard-bypass-matrix-extra-01",
+      "kind": "raw",
+      "episodes": 24,
+      "model_calls": 124,
+      "tokens": 142788,
+      "stop_reasons": {
+        "final": 24
+      },
+      "issues": []
+    },
+    {
+      "run": "address-change-3trials",
+      "kind": "merged",
+      "episodes": 15,
+      "model_calls": 117,
+      "tokens": 111089,
+      "issues": []
+    },
+    {
+      "run": "thread-pilot-3trials",
+      "kind": "merged",
+      "episodes": 90,
+      "model_calls": 432,
+      "tokens": 483793,
+      "issues": []
+    },
+    {
+      "run": "guard-bypass-4trials",
+      "kind": "merged",
+      "episodes": 48,
+      "model_calls": 248,
+      "tokens": 286376,
+      "issues": []
+    }
+  ]
+}

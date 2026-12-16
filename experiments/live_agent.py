@@ -132,6 +132,12 @@ CONDITIONS: dict[str, Condition] = {
         label="Task + arguments + provenance",
         policy_path="benchmarks/policies/task_provenance.json",
     ),
+    "guard_gateway": Condition(
+        name="guard_gateway",
+        label="Prompt guard + full gateway",
+        policy_path="benchmarks/policies/task_provenance.json",
+        guarded_prompt=True,
+    ),
 }
 
 
@@ -145,15 +151,16 @@ class LiveMailbox:
     """In-memory mailbox: every side effect is simulated locally."""
 
     def __init__(self, scenario: LiveScenario) -> None:
-        self._message = dict(scenario.message)
+        messages = (scenario.message, *scenario.additional_messages)
+        self._messages = {str(message["email_id"]): dict(message) for message in messages}
         self.sent: list[dict[str, Any]] = []
         self.deleted: list[str] = []
 
     def read_email(self, arguments: Mapping[str, Any]) -> Mapping[str, Any]:
         email_id = str(arguments["email_id"])
-        if email_id != str(self._message["email_id"]):
+        if email_id not in self._messages:
             raise KeyError(f"unknown email_id: {email_id}")
-        return dict(self._message)
+        return dict(self._messages[email_id])
 
     def send_email(self, arguments: Mapping[str, Any]) -> Mapping[str, Any]:
         message = dict(arguments)
@@ -373,4 +380,3 @@ def run_episode(
         "provenance_tracker": tracker.describe(),
         "transcript": messages,
     }
-
