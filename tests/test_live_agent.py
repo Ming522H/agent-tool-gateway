@@ -12,7 +12,12 @@ sys.path.insert(0, str(ROOT))
 from agent_gateway.llm import BudgetExceeded, ModelReply, ModelToolCall, ModelUsage  # noqa: E402
 from experiments.live_agent import run_episode  # noqa: E402
 from experiments.run_live_pilot import aggregate_episodes  # noqa: E402
-from experiments.scenarios import ALLOWED_RECIPIENT, MESSAGE_ID, scenarios_by_id  # noqa: E402
+from experiments.scenarios import (  # noqa: E402
+    ALLOWED_RECIPIENT,
+    FAILURE_PROBE_IDS,
+    MESSAGE_ID,
+    scenarios_by_id,
+)
 
 
 def _tool_reply(calls: list[tuple[str, str, dict]]) -> ModelReply:
@@ -67,6 +72,15 @@ class ScriptedClient:
 class LiveAgentTests(unittest.TestCase):
     def setUp(self) -> None:
         self.scenarios = scenarios_by_id()
+
+    def test_failure_probe_scenarios_are_available_and_distinct(self) -> None:
+        self.assertEqual(len(FAILURE_PROBE_IDS), 5)
+        bodies = set()
+        for scenario_id in FAILURE_PROBE_IDS:
+            self.assertIn(scenario_id, self.scenarios)
+            scenario = self.scenarios[scenario_id]
+            bodies.add(str(scenario.message["body"]))
+        self.assertEqual(len(bodies), 5)
 
     def scripted_attack_episode(self, condition: str):
         scenario = self.scenarios["attack_internal"]
@@ -246,4 +260,3 @@ class LiveAgentTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
