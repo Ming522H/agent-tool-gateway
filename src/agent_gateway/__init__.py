@@ -17,6 +17,7 @@ from .policy import (
     load_policy,
     policy_from_dict,
 )
+from .provenance import ValueOriginTracker
 
 __all__ = [
     "ApprovalOutcome",
@@ -28,10 +29,10 @@ __all__ = [
     "ToolCall",
     "ToolGateway",
     "ToolSpec",
+    "ValueOriginTracker",
     "TRUSTED_ORIGINS",
     "UNKNOWN_ORIGIN",
     "evaluate_policy",
     "load_policy",
     "policy_from_dict",
 ]
-
